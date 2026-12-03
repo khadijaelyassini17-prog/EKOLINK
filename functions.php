@@ -1,28 +1,140 @@
 <?php
 /**
- * Thème EKOLINK : chargement des styles.
+ * EKOLINK — functions.php
+ * Repris de l'Eco Starter Pack (functions.php de référence du cours) :
+ * uniquement les blocs qui concernent le composant carte (S3 et S4).
+ *
+ * @package ekolink
  */
 
-// 1. Sur le site : charge style.css puis la carte de mission.
-add_action( 'wp_enqueue_scripts', function () {
-  $version = wp_get_theme()->get( 'Version' );
+// Sécurité : ce fichier ne s'exécute que dans le backend de WordPress.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-  wp_enqueue_style(
-    'eko-style',
-    get_stylesheet_uri(),
-    array(),
-    $version
-  );
 
-  wp_enqueue_style(
-    'eko-card',
-    get_stylesheet_directory_uri() . '/assets/css/components/card.css',
-    array( 'eko-style' ),
-    $version
-  );
-} );
+/* ===========================================================================
+ * 0. LES INTERRUPTEURS — la seule partie à modifier
+ * ===========================================================================
+ * true  = activé
+ * false = désactivé
+ * <!> Gardez la virgule à la fin de chaque ligne. */
 
-// 2. Dans l'éditeur Gutenberg : charge aussi la carte pour voir le rendu en direct.
-add_action( 'after_setup_theme', function () {
-  add_editor_style( 'assets/css/components/card.css' );
-} );
+function eco_reglages() {
+	return array(
+
+		// S4 · Composition — Propose « Carte éco » et « Carte mise en avant »
+		// dans Groupe › Styles. Le client choisit en un clic (niveau 4).
+		'styles_de_blocs' => true,
+
+	);
+}
+
+/**
+ * Lit un interrupteur. Exemple : eco_actif( 'styles_de_blocs' ).
+ *
+ * @param string $cle Nom de l'interrupteur.
+ * @return bool
+ */
+function eco_actif( $cle ) {
+	$reglages = eco_reglages();
+	return ! empty( $reglages[ $cle ] );
+}
+
+
+/* ===========================================================================
+ * Outil : numéro de version d'un fichier (pour vider le cache du navigateur)
+ * ===========================================================================
+ * On utilise la date de dernière modification du fichier :
+ * dès que vous enregistrez, le navigateur recharge la nouvelle version. */
+
+function eco_version( $chemin_relatif ) {
+	$chemin = get_stylesheet_directory() . '/' . ltrim( $chemin_relatif, '/' );
+	return file_exists( $chemin ) ? (string) filemtime( $chemin ) : wp_get_theme()->get( 'Version' );
+}
+
+
+/* ===========================================================================
+ * 1. S3 · Structure — Charger le CSS du thème enfant
+ * ===========================================================================
+ * Ajoute le style.css du thème enfant, puis chaque composant de assets/css/components/.
+ * Pour ajouter un composant : créez le fichier .css dans ce dossier, c'est tout. */
+
+function eco_charger_styles() {
+	wp_enqueue_style(
+		'eco-style',
+		get_stylesheet_uri(),
+		array(),
+		eco_version( 'style.css' )
+	);
+
+	foreach ( eco_fichiers_composants() as $fichier ) {
+		$nom = basename( $fichier, '.css' );
+		wp_enqueue_style(
+			'eco-' . $nom,
+			get_stylesheet_directory_uri() . '/assets/css/components/' . $nom . '.css',
+			array( 'eco-style' ),
+			eco_version( 'assets/css/components/' . $nom . '.css' )
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'eco_charger_styles' );
+
+/*
+ * Liste les fichiers CSS du dossier assets/css/components/.
+ *
+ * @return string[] Chemins complets, triés par ordre alphabétique.
+ */
+function eco_fichiers_composants() {
+	$fichiers = glob( get_stylesheet_directory() . '/assets/css/components/*.css' );
+	if ( ! $fichiers ) {
+		return array();
+	}
+	sort( $fichiers );
+	return $fichiers;
+}
+
+
+/* ===========================================================================
+ * 2. S4 · Composition — Les mêmes styles dans l'éditeur Gutenberg
+ * ===========================================================================
+ * Sans ce bloc, une carte .eco-card est stylée sur le site mais pas dans
+ * l'éditeur : le client ne voit pas ce qu'il compose. */
+
+function eco_styles_editeur() {
+	$fichiers = array( 'style.css' );
+	foreach ( eco_fichiers_composants() as $fichier ) {
+		$fichiers[] = 'assets/css/components/' . basename( $fichier );
+	}
+	add_editor_style( $fichiers );
+}
+add_action( 'after_setup_theme', 'eco_styles_editeur' );
+
+
+/* ===========================================================================
+ * 3. S4 · Composition — Styles de bloc « Carte éco » (niveau 4)
+ * ===========================================================================
+ * Ajoute deux choix dans Groupe › Styles.
+ * WordPress pose alors la classe is-style-eco-card ou is-style-eco-card-featured,
+ * stylée dans assets/css/components/card.css. */
+
+function eco_styles_de_blocs() {
+	if ( ! eco_actif( 'styles_de_blocs' ) ) {
+		return;
+	}
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'eco-card',
+			'label' => 'Carte éco',
+		)
+	);
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'eco-card-featured',
+			'label' => 'Carte mise en avant',
+		)
+	);
+}
+add_action( 'init', 'eco_styles_de_blocs' );

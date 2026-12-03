@@ -1,95 +1,91 @@
 /* ==========================================================================
-   Structure dans Gutenberg :
-   Groupe .eco-card
-   ├── Image .eco-card__photo
-   ├── Paragraphe .eco-card__badge .eco-card__badge--type      (ex. Plantation)
-   ├── Paragraphe .eco-card__badge .eco-card__badge--open      (ou --almost, --full, --registered)
-   └── Groupe .eco-card__body
-       ├── Paragraphe .eco-card__org     (association)
-       ├── Titre H3   .eco-card__title
-       ├── Rangée     .eco-card__meta    (lieu | date · durée)
-       ├── Paragraphe .eco-card__places  (7 places restantes)
-       ├── HTML       <progress class="eco-card__gauge" value="13" max="20">
-       ├── Paragraphe .eco-card__desc
-       └── Paragraphe .eco-card__link    (contient le lien « Voir la mission »)
+   Composant : carte de mission EKO LINK
+   Maquette : Figma > 06 - Design system > Carte/Mission
+   --------------------------------------------------------------------------
+   Deux façons de l'utiliser dans Gutenberg :
+   1. Niveau 2 : Groupe › Avancé › Classe(s) CSS additionnelle(s) : eco-card
+   2. Niveau 4 : Groupe › Styles › « Carte éco » (style de bloc enregistré
+      dans functions.php, interrupteur styles_de_blocs).
+   « Carte mise en avant » : pour la 1re proposition du Coach
+   (badge « Le plus proche de toi »).
+
+   Toutes les valeurs viennent de theme.json : aucune valeur en dur.
+   Le !important sert seulement à passer devant les marges que WordPress
+   ajoute lui-même entre les blocs.
    ========================================================================== */
 
 /* ---------- La carte ---------- */
-.eco-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background-color: var(--wp--preset--color--bg-surface);
-  color: var(--wp--preset--color--text-card);
-  /* 8 px x 2,5 = 20 px, comme dans Figma */
-  border-radius: calc(var(--wp--custom--radius--md) * 2.5);
-  /* Ombre Figma : 0 8 px 24 px, vert foncé à 8 % */
-  box-shadow: 0 var(--wp--preset--spacing--md) var(--wp--preset--spacing--xlg)
-    color-mix(in srgb, var(--wp--preset--color--bg-section) 8%, transparent);
-  transition:
-    transform var(--wp--custom--transition),
-    box-shadow var(--wp--custom--transition);
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--md);
+	padding: 0 var(--wp--preset--spacing--xlg) var(--wp--preset--spacing--xlg);
+	overflow: hidden;
+	background-color: var(--wp--preset--color--bg-surface);
+	color: var(--wp--preset--color--text-card);
+	/* 8 px x 2,5 = 20 px, comme dans Figma */
+	border-radius: calc(var(--wp--custom--radius--md) * 2.5);
+	/* Ombre Figma : 0 8 px 24 px, vert foncé à 8 % */
+	box-shadow: 0 var(--wp--preset--spacing--md) var(--wp--preset--spacing--xlg)
+		color-mix(in srgb, var(--wp--preset--color--bg-section) 8%, transparent);
+	transition:
+		transform var(--wp--custom--transition),
+		box-shadow var(--wp--custom--transition);
 }
 
-/* WordPress ajoute des marges entre les blocs : on les retire dans la carte */
-.eco-card > * {
-  margin-block: 0;
+/* WordPress ajoute des marges entre les blocs : l'espacement vient du gap */
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > * {
+	margin-block: 0 !important;
 }
 
-/* ---------- Survol ---------- */
-.eco-card:hover {
-  transform: translateY(calc(var(--wp--preset--spacing--sm) * -1));
-  box-shadow: 0 var(--wp--preset--spacing--lg) var(--wp--preset--spacing--xxlg)
-    color-mix(in srgb, var(--wp--preset--color--bg-section) 16%, transparent);
+/* Survol ET focus à l'intérieur de la carte : le clavier a le même retour */
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured):is(:hover, :focus-within) {
+	transform: translateY(calc(var(--wp--preset--spacing--sm) * -1));
+	box-shadow: 0 var(--wp--preset--spacing--lg) var(--wp--preset--spacing--xxlg)
+		color-mix(in srgb, var(--wp--preset--color--bg-section) 16%, transparent);
 }
 
-/* ---------- Focus clavier ----------
-   C'est le lien « Voir la mission » qui reçoit le focus (touche Tab).
-   On entoure alors toute la carte pour qu'on voie bien où on est. */
-.eco-card:has(a:focus-visible) {
-  outline: calc(var(--wp--custom--border-width) * 3) solid var(--wp--preset--color--border-action);
-  outline-offset: calc(var(--wp--custom--border-width) * 3);
+/* Modificateur (BEM) : la carte mise en avant */
+:is(.eco-card--featured, .is-style-eco-card-featured) {
+	border-top: calc(var(--wp--custom--border-width) * 6) solid var(--wp--preset--color--cta-tertiary);
 }
 
-.eco-card a:focus-visible {
-  outline: none;
-  text-decoration: underline;
+/* ---------- Photo (bloc Image) : bord à bord, 160 px de haut ---------- */
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .wp-block-image {
+	max-width: none;
+	margin-inline: calc(var(--wp--preset--spacing--xlg) * -1) !important;
+	margin-block-end: var(--wp--preset--spacing--md) !important;
 }
 
-/* ---------- Photo ---------- */
-.eco-card__photo {
-  margin: 0;
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .wp-block-image img {
+	display: block;
+	width: 100%;
+	/* 32 px x 5 = 160 px */
+	height: calc(var(--wp--preset--spacing--xxlg) * 5);
+	object-fit: cover;
 }
 
-.eco-card__photo img {
-  display: block;
-  width: 100%;
-  /* 32 px x 5 = 160 px, hauteur de la photo dans Figma */
-  height: calc(var(--wp--preset--spacing--xxlg) * 5);
-  object-fit: cover;
-}
-
-/* ---------- Badges posés sur la photo ---------- */
+/* ---------- Élément (BEM) : les badges posés sur la photo ---------- */
 .eco-card__badge {
-  position: absolute;
-  top: var(--wp--preset--spacing--lg);
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--wp--preset--spacing--md);
-  padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--lg);
-  /* Forme de pilule */
-  border-radius: calc(var(--wp--custom--radius--md) * 4);
-  background-color: var(--wp--preset--color--bg-surface);
-  color: var(--wp--preset--color--text-default);
-  font-size: var(--wp--preset--font-size--tag);
-  font-weight: var(--wp--custom--font-weight--medium);
+	position: absolute;
+	top: var(--wp--preset--spacing--lg);
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--md);
+	padding: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--lg);
+	/* Forme de pilule */
+	border-radius: calc(var(--wp--custom--radius--md) * 4);
+	background-color: var(--wp--preset--color--bg-surface);
+	color: var(--wp--preset--color--text-default);
+	font-size: var(--wp--preset--font-size--tag);
+	font-weight: var(--wp--custom--font-weight--medium);
 }
 
 /* Type de mission : à gauche */
 .eco-card__badge--type {
-  left: var(--wp--preset--spacing--lg);
+	left: var(--wp--preset--spacing--lg);
 }
 
 /* Statuts : à droite */
@@ -97,147 +93,135 @@
 .eco-card__badge--almost,
 .eco-card__badge--full,
 .eco-card__badge--registered {
-  right: var(--wp--preset--spacing--lg);
+	right: var(--wp--preset--spacing--lg);
 }
 
 /* Petit point devant « Ouverte » et « Presque complète » */
 .eco-card__badge--open::before,
 .eco-card__badge--almost::before {
-  content: "";
-  width: var(--wp--preset--spacing--sm);
-  height: var(--wp--preset--spacing--sm);
-  border-radius: 50%;
-  background-color: currentColor;
+	content: "";
+	width: var(--wp--preset--spacing--sm);
+	height: var(--wp--preset--spacing--sm);
+	border-radius: 50%;
 }
 
 /* « Ouverte » et « Inscrit·e » : fond vert clair */
 .eco-card__badge--open,
 .eco-card__badge--registered {
-  background-color: var(--wp--preset--color--cta-primary);
+	background-color: var(--wp--preset--color--cta-primary);
 }
 
 .eco-card__badge--open::before {
-  background-color: var(--wp--preset--color--cta-tertiary);
+	background-color: var(--wp--preset--color--cta-tertiary);
 }
 
-/* À valider : Figma met un fond noir peu lisible. Ici fond sombre + texte clair. */
+/* « Presque complète » : fond sombre + texte clair (lisible) */
 .eco-card__badge--almost {
-  background-color: var(--wp--preset--color--bg-section);
-  color: var(--wp--preset--color--text-inverse);
+	background-color: var(--wp--preset--color--bg-section);
+	color: var(--wp--preset--color--text-inverse);
 }
 
 .eco-card__badge--almost::before {
-  background-color: var(--wp--preset--color--error);
+	background-color: var(--wp--preset--color--error);
 }
 
+/* « Complète » : discret */
 .eco-card__badge--full {
-  background-color: var(--wp--preset--color--bg-page);
-  color: var(--wp--preset--color--text-muted);
+	background-color: var(--wp--preset--color--bg-page);
+	color: var(--wp--preset--color--text-muted);
 }
 
-/* ---------- Contenu ---------- */
-.eco-card__body {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  gap: var(--wp--preset--spacing--md);
-  padding: var(--wp--preset--spacing--xlg);
-}
-
-.eco-card__body > * {
-  margin-block: 0;
-}
-
-/* Association : texte secondaire */
+/* ---------- Élément (BEM) : l'association ---------- */
 .eco-card__org {
-  color: var(--wp--preset--color--text-muted);
-  font-size: var(--wp--preset--font-size--caption);
-  font-weight: var(--wp--custom--font-weight--semibold);
+	color: var(--wp--preset--color--text-muted);
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: var(--wp--custom--font-weight--semibold);
 }
 
-/* Titre : « DSK - H3 » de Figma, en Poppins */
+/* ---------- Élément (BEM) : le titre (tout H3 de la carte) ---------- */
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) h3,
 .eco-card__title {
-  color: var(--wp--preset--color--text-card);
-  font-family: var(--wp--preset--font-family--body);
-  font-size: var(--wp--preset--font-size--h3);
-  font-weight: var(--wp--custom--font-weight--semibold);
+	color: var(--wp--preset--color--text-card);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--h3);
+	font-weight: var(--wp--custom--font-weight--semibold);
 }
 
-/* Lieu à gauche, date · durée à droite */
+/* ---------- Élément (BEM) : lieu à gauche, date · durée à droite ---------- */
 .eco-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--wp--preset--spacing--md);
-  font-size: var(--wp--preset--font-size--caption);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--md);
+	font-size: var(--wp--preset--font-size--caption);
 }
 
 .eco-card__meta > * {
-  margin-block: 0;
+	margin-block: 0 !important;
 }
 
-/* Places restantes */
+/* ---------- Élément (BEM) : places restantes ---------- */
 .eco-card__places {
-  color: var(--wp--preset--color--cta-tertiary);
-  font-size: var(--wp--preset--font-size--caption);
-  font-weight: var(--wp--custom--font-weight--semibold);
-  text-align: right;
+	color: var(--wp--preset--color--cta-tertiary);
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: var(--wp--custom--font-weight--semibold);
+	text-align: right;
 }
 
-/* Jauge : places prises / places totales */
-.eco-card__gauge {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: var(--wp--preset--spacing--md);
-  border: none;
-  border-radius: calc(var(--wp--custom--radius--md) / 2);
-  overflow: hidden;
-  background-color: var(--wp--preset--color--border-default);
-  color: var(--wp--preset--color--cta-tertiary);
+/* ---------- Jauge (balise progress dans un bloc HTML) ---------- */
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress {
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: var(--wp--preset--spacing--md);
+	border: none;
+	border-radius: calc(var(--wp--custom--radius--md) / 2);
+	overflow: hidden;
+	background-color: var(--wp--preset--color--border-default);
+	color: var(--wp--preset--color--cta-tertiary);
 }
 
-.eco-card__gauge::-webkit-progress-bar {
-  background-color: var(--wp--preset--color--border-default);
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress::-webkit-progress-bar {
+	background-color: var(--wp--preset--color--border-default);
 }
 
-.eco-card__gauge::-webkit-progress-value {
-  background-color: var(--wp--preset--color--cta-tertiary);
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress::-webkit-progress-value {
+	background-color: var(--wp--preset--color--cta-tertiary);
 }
 
-.eco-card__gauge::-moz-progress-bar {
-  background-color: var(--wp--preset--color--cta-tertiary);
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress::-moz-progress-bar {
+	background-color: var(--wp--preset--color--cta-tertiary);
 }
 
-/* Description courte */
-.eco-card__desc {
-  font-size: var(--wp--preset--font-size--body);
+/* ---------- Lien « Voir la mission → » (dernier bloc de la carte) ---------- */
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > :last-child {
+	margin-block-start: auto !important;
 }
 
-/* ---------- Lien « Voir la mission → » ---------- */
-.eco-card__link {
-  margin-block-start: auto;
-}
-
-.eco-card__link a {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: var(--wp--preset--color--cta-tertiary);
-  font-size: var(--wp--preset--font-size--body);
-  font-weight: var(--wp--custom--font-weight--medium);
-  text-decoration: none;
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	color: var(--wp--preset--color--cta-tertiary);
+	font-weight: var(--wp--custom--font-weight--medium);
+	text-decoration: none;
 }
 
 /* Flèche à droite (décorative : pas lue par les lecteurs d'écran) */
-.eco-card__link a::after {
-  content: "→" / "";
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a::after {
+	content: "→" / "";
 }
 
 /* Toute la carte devient cliquable grâce au lien */
-.eco-card__link a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
 }
+
+/* Focus clavier visible sur le lien */
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a:focus-visible {
+	outline: calc(var(--wp--custom--border-width) * 2) solid var(--wp--preset--color--border-action);
+	outline-offset: calc(var(--wp--custom--border-width) * 2);
+} 
