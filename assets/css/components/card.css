@@ -1,9 +1,4 @@
 /* ==========================================================================
-   Composant : carte de mission (.eco-card)
-   Maquette : Figma > 06 - Design system > Carte/Mission
-   Toutes les valeurs viennent de theme.json (var(--wp--preset--…) et
-   var(--wp--custom--…)). Aucune valeur en dur.
-
    Structure dans Gutenberg :
    Groupe .eco-card
    ├── Image .eco-card__photo
