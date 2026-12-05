@@ -10,12 +10,14 @@
    (badge « Le plus proche de toi »).
 
    Toutes les valeurs viennent de theme.json : aucune valeur en dur.
+   Les sélecteurs commencent par .wp-block-group pour passer devant les
+   styles que WordPress ajoute dans l'éditeur (marges centrées, padding).
    Le !important sert seulement à passer devant les marges que WordPress
    ajoute lui-même entre les blocs.
    ========================================================================== */
 
 /* ---------- La carte ---------- */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -36,31 +38,31 @@
 
 /* WordPress ajoute des marges entre les blocs et centre chaque bloc :
    on retire tout, l'espacement vient du gap et les blocs prennent toute la largeur */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > * {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > * {
 	margin-block: 0 !important;
 	margin-inline: 0 !important;
 }
 
 /* Survol ET focus à l'intérieur de la carte : le clavier a le même retour */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured):is(:hover, :focus-within) {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured):is(:hover, :focus-within) {
 	transform: translateY(calc(var(--wp--preset--spacing--sm) * -1));
 	box-shadow: 0 var(--wp--preset--spacing--lg) var(--wp--preset--spacing--xxlg)
 		color-mix(in srgb, var(--wp--preset--color--bg-section) 16%, transparent);
 }
 
 /* Modificateur (BEM) : la carte mise en avant */
-:is(.eco-card--featured, .is-style-eco-card-featured) {
+.wp-block-group:is(.eco-card--featured, .is-style-eco-card-featured) {
 	border-top: calc(var(--wp--custom--border-width) * 6) solid var(--wp--preset--color--cta-tertiary);
 }
 
 /* ---------- Photo (bloc Image) : bord à bord, 160 px de haut ---------- */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .wp-block-image {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .wp-block-image {
 	max-width: none;
 	margin-inline: calc(var(--wp--preset--spacing--xlg) * -1) !important;
 	margin-block-end: var(--wp--preset--spacing--md) !important;
 }
 
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .wp-block-image img {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .wp-block-image img {
 	display: block;
 	width: 100%;
 	/* 32 px x 5 = 160 px */
@@ -68,8 +70,10 @@
 	object-fit: cover;
 }
 
-/* ---------- Élément (BEM) : les badges posés sur la photo ---------- */
-.eco-card__badge {
+/* ---------- Élément (BEM) : les badges posés sur la photo ----------
+   Sélecteur plus précis : l'éditeur Gutenberg met « position: relative »
+   sur chaque bloc, il faut passer devant pour que le badge flotte sur la photo. */
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge {
 	position: absolute;
 	top: var(--wp--preset--spacing--lg);
 	z-index: 1;
@@ -86,21 +90,21 @@
 }
 
 /* Type de mission : à gauche */
-.eco-card__badge--type {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--type {
 	left: var(--wp--preset--spacing--lg);
 }
 
 /* Statuts : à droite */
-.eco-card__badge--open,
-.eco-card__badge--almost,
-.eco-card__badge--full,
-.eco-card__badge--registered {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--open,
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--almost,
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--full,
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--registered {
 	right: var(--wp--preset--spacing--lg);
 }
 
 /* Petit point devant « Ouverte » et « Presque complète » */
-.eco-card__badge--open::before,
-.eco-card__badge--almost::before {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--open::before,
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--almost::before {
 	content: "";
 	width: var(--wp--preset--spacing--sm);
 	height: var(--wp--preset--spacing--sm);
@@ -108,27 +112,27 @@
 }
 
 /* « Ouverte » et « Inscrit·e » : fond vert clair */
-.eco-card__badge--open,
-.eco-card__badge--registered {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--open,
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--registered {
 	background-color: var(--wp--preset--color--cta-primary);
 }
 
-.eco-card__badge--open::before {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--open::before {
 	background-color: var(--wp--preset--color--cta-tertiary);
 }
 
 /* « Presque complète » : fond sombre + texte clair (lisible) */
-.eco-card__badge--almost {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--almost {
 	background-color: var(--wp--preset--color--bg-section);
 	color: var(--wp--preset--color--text-inverse);
 }
 
-.eco-card__badge--almost::before {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--almost::before {
 	background-color: var(--wp--preset--color--error);
 }
 
 /* « Complète » : discret */
-.eco-card__badge--full {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .eco-card__badge--full {
 	background-color: var(--wp--preset--color--bg-page);
 	color: var(--wp--preset--color--text-muted);
 }
@@ -141,7 +145,7 @@
 }
 
 /* ---------- Élément (BEM) : le titre (tout H3 de la carte) ---------- */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) h3,
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) h3,
 .eco-card__title {
 	color: var(--wp--preset--color--text-card);
 	font-family: var(--wp--preset--font-family--body);
@@ -153,7 +157,7 @@
 /* ---------- Élément (BEM) : lieu à gauche, date · durée à droite ----------
    Marche avec la classe eco-card__meta OU avec une simple Rangée dans la carte. */
 .eco-card__meta,
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .is-layout-flex {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .is-layout-flex {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
@@ -162,7 +166,7 @@
 }
 
 .eco-card__meta > *,
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .is-layout-flex > * {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .is-layout-flex > * {
 	margin-block: 0 !important;
 }
 
@@ -175,7 +179,7 @@
 }
 
 /* ---------- Jauge (balise progress dans un bloc HTML) ---------- */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress {
 	appearance: none;
 	display: block;
 	width: 100%;
@@ -187,24 +191,24 @@
 	color: var(--wp--preset--color--cta-tertiary);
 }
 
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress::-webkit-progress-bar {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress::-webkit-progress-bar {
 	background-color: var(--wp--preset--color--border-default);
 }
 
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress::-webkit-progress-value {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress::-webkit-progress-value {
 	background-color: var(--wp--preset--color--cta-tertiary);
 }
 
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress::-moz-progress-bar {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) progress::-moz-progress-bar {
 	background-color: var(--wp--preset--color--cta-tertiary);
 }
 
 /* ---------- Lien « Voir la mission → » (dernier bloc de la carte) ---------- */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > :last-child {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > :last-child {
 	margin-block-start: auto !important;
 }
 
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -214,12 +218,12 @@
 }
 
 /* Flèche à droite (décorative : pas lue par les lecteurs d'écran) */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a::after {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a::after {
 	content: "→" / "";
 }
 
 /* Toute la carte devient cliquable grâce au lien */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a::before {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a::before {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -227,7 +231,7 @@
 }
 
 /* Focus clavier visible sur le lien */
-:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a:focus-visible {
+.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) a:focus-visible {
 	outline: calc(var(--wp--custom--border-width) * 2) solid var(--wp--preset--color--border-action);
 	outline-offset: calc(var(--wp--custom--border-width) * 2);
 } 
