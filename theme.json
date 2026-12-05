@@ -99,7 +99,9 @@
       { "slug": "md",   "name": "md (8 px)",    "size": "0.5rem" },
       { "slug": "lg",   "name": "lg (16 px)",   "size": "1rem" },
       { "slug": "xlg",  "name": "xlg (24 px)",  "size": "1.5rem" },
-      { "slug": "xxlg", "name": "xxlg (32 px)", "size": "2rem" }
+      { "slug": "xxlg", "name": "xxlg (32 px)", "size": "2rem" },
+      { "slug": "xxxlg", "name": "xxxlg (48 px)", "size": "3rem" },
+      { "slug": "huge",  "name": "huge (80 px)",  "size": "5rem" }
     ]
   }
 },
