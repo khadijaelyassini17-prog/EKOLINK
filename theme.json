@@ -96,7 +96,7 @@
   }, 
 
   "spacing": {
-    "units": ["rem", "px", "%"],
+    "units": ["rem", "px", "%", "vw"],
     "customSpacingSize": false,
     "defaultSpacingSizes": false,
     "spacingSizes": [
@@ -106,7 +106,8 @@
       { "slug": "xlg",  "name": "xlg (24 px)",  "size": "1.5rem" },
       { "slug": "xxlg", "name": "xxlg (32 px)", "size": "2rem" },
       { "slug": "xxxlg", "name": "xxxlg (48 px)", "size": "3rem" },
-      { "slug": "huge",  "name": "huge (80 px)",  "size": "5rem" }
+      { "slug": "huge",  "name": "huge (80 px)",  "size": "5rem" },
+      { "slug": "hero",  "name": "hero (269 px)", "size": "16.8125rem" }
     ]
   }
 },
