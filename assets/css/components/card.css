@@ -34,9 +34,11 @@
 		box-shadow var(--wp--custom--transition);
 }
 
-/* WordPress ajoute des marges entre les blocs : l'espacement vient du gap */
+/* WordPress ajoute des marges entre les blocs et centre chaque bloc :
+   on retire tout, l'espacement vient du gap et les blocs prennent toute la largeur */
 :is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > * {
 	margin-block: 0 !important;
+	margin-inline: 0 !important;
 }
 
 /* Survol ET focus à l'intérieur de la carte : le clavier a le même retour */
@@ -143,12 +145,15 @@
 .eco-card__title {
 	color: var(--wp--preset--color--text-card);
 	font-family: var(--wp--preset--font-family--body);
-	font-size: var(--wp--preset--font-size--h3);
+	/* WordPress écrit le slug « h3 » de theme.json sous la forme « h-3 » */
+	font-size: var(--wp--preset--font-size--h-3);
 	font-weight: var(--wp--custom--font-weight--semibold);
 }
 
-/* ---------- Élément (BEM) : lieu à gauche, date · durée à droite ---------- */
-.eco-card__meta {
+/* ---------- Élément (BEM) : lieu à gauche, date · durée à droite ----------
+   Marche avec la classe eco-card__meta OU avec une simple Rangée dans la carte. */
+.eco-card__meta,
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .is-layout-flex {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
@@ -156,7 +161,8 @@
 	font-size: var(--wp--preset--font-size--caption);
 }
 
-.eco-card__meta > * {
+.eco-card__meta > *,
+:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) > .is-layout-flex > * {
 	margin-block: 0 !important;
 }
 
