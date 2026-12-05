@@ -112,6 +112,36 @@ add_action( 'after_setup_theme', 'eco_styles_editeur' );
 
 
 /* ===========================================================================
+ * 2 bis. Charger aussi les styles DANS la zone d'édition de Gutenberg
+ * ===========================================================================
+ * Sur WordPress 7.1, add_editor_style() (bloc 2) n'arrive pas dans la zone
+ * d'édition. enqueue_block_assets charge les fichiers directement dedans.
+ * is_admin() : seulement dans l'admin, le site est déjà géré par le bloc 1. */
+
+function eco_styles_zone_edition() {
+	if ( ! is_admin() ) {
+		return;
+	}
+	wp_enqueue_style(
+		'eco-style-editeur',
+		get_stylesheet_uri(),
+		array(),
+		eco_version( 'style.css' )
+	);
+	foreach ( eco_fichiers_composants() as $fichier ) {
+		$nom = basename( $fichier, '.css' );
+		wp_enqueue_style(
+			'eco-' . $nom . '-editeur',
+			get_stylesheet_directory_uri() . '/assets/css/components/' . $nom . '.css',
+			array( 'eco-style-editeur' ),
+			eco_version( 'assets/css/components/' . $nom . '.css' )
+		);
+	}
+}
+add_action( 'enqueue_block_assets', 'eco_styles_zone_edition' );
+
+
+/* ===========================================================================
  * 3. S4 · Composition — Styles de bloc « Carte éco » (niveau 4)
  * ===========================================================================
  * Ajoute deux choix dans Groupe › Styles.
