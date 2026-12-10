@@ -25,7 +25,7 @@
 	padding: 0 var(--wp--preset--spacing--xlg) var(--wp--preset--spacing--xlg);
 	overflow: hidden;
 	background-color: var(--wp--preset--color--bg-surface);
-	color: green;
+	color: var(--wp--preset--color--text-card);
 	/* 8 px x 2,5 = 20 px, comme dans Figma */
 	border-radius: calc(var(--wp--custom--radius--md) * 2.5);
 	/* Ombre Figma : 0 8 px 24 px, vert foncé à 8 % */
