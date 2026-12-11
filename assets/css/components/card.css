@@ -235,3 +235,8 @@
 	outline: calc(var(--wp--custom--border-width) * 2) solid var(--wp--preset--color--border-action);
 	outline-offset: calc(var(--wp--custom--border-width) * 2);
 } 
+
+.wp-container-core-is-layout-a02dfa6f {
+	grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+	gap: var(--wp--preset--spacing--xxxlg);
+}

@@ -2,6 +2,9 @@
   "$schema": "https://schemas.wp.org/trunk/theme.json",
   "version": 3,
   "settings": {
+  "layout": {
+    "wideSize": "1267px"
+  },
   "color": {
     "custom": false,
     "defaultPalette": false,
