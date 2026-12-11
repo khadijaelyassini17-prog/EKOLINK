@@ -65,7 +65,7 @@
       { "fontFamily": "Poppins", "fontStyle": "italic", "fontWeight": "800", "fontDisplay": "swap", "src": ["file:./assets/fonts/Poppins/Poppins-ExtraBoldItalic.ttf"] },
       { "fontFamily": "Poppins", "fontStyle": "italic", "fontWeight": "900", "fontDisplay": "swap", "src": ["file:./assets/fonts/Poppins/Poppins-BlackItalic.ttf"] }
     ]
-  },
+  }
  
 ],
     "fontSizes": [
