@@ -66,15 +66,7 @@
       { "fontFamily": "Poppins", "fontStyle": "italic", "fontWeight": "900", "fontDisplay": "swap", "src": ["file:./assets/fonts/Poppins/Poppins-BlackItalic.ttf"] }
     ]
   },
-  {
-    "slug": "slogan", "name": "Slogan (Fraunces)", "fontFamily": "Fraunces, serif",
-    "fontFace": [
-      { "fontFamily": "Fraunces", "fontStyle": "normal", "fontWeight": "100 900", "fontDisplay": "swap",
-        "src": ["file:./assets/fonts/Fraunces/fraunces-variable.ttf"] },
-      { "fontFamily": "Fraunces", "fontStyle": "italic", "fontWeight": "100 900", "fontDisplay": "swap",
-        "src": ["file:./assets/fonts/Fraunces/fraunces-italic-variable.ttf"] }
-    ]
-  }
+ 
 ],
     "fontSizes": [
       { "slug": "tag",           "name": "Tag (12 px)",              "size": "0.75rem" },
