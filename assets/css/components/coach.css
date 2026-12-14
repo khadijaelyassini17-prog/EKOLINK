@@ -29,6 +29,24 @@
 	}
 }
 
+/* Boutons radio du formulaire aux couleurs du site */
+.ecologis form input[type="radio"] {
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--wp--preset--color--cta-tertiary);
+	border-radius: 50%;
+	background-color: #fff;
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+/* Rond coché : centre vert clair, entouré d'un anneau blanc */
+.ecologis form input[type="radio"]:checked {
+	background-color: var(--wp--preset--color--cta-primary);
+	box-shadow: inset 0 0 0 3px #fff;
+}
+
 /* Bouton « Voir mes propositions » aux couleurs du site */
 .ecologis form button[type="submit"] {
 	border: none;
