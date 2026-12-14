@@ -189,3 +189,24 @@ function eco_script_coach() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'eco_script_coach' );
+
+
+/* ===========================================================================
+ * 5. Fiche mission — inscription simulée
+ * ===========================================================================
+ * Chargé uniquement sur les pages qui contiennent le formulaire d'une fiche. */
+
+function eco_script_fiche() {
+	$page = is_singular() ? get_post() : null;
+	if ( ! $page || false === strpos( $page->post_content, 'fiche-formulaire' ) ) {
+		return;
+	}
+	wp_enqueue_script(
+		'eco-fiche-inscription',
+		get_stylesheet_directory_uri() . '/assets/js/fiche-inscription.js',
+		array(),
+		eco_version( 'assets/js/fiche-inscription.js' ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'eco_script_fiche' );
