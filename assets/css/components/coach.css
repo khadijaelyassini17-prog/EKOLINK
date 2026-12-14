@@ -11,21 +11,21 @@
 	align-items: stretch;
 }
 
-/* Cartes centrées, 380 px au maximum chacune */
+/* Cartes alignées à gauche, 380 px au maximum chacune */
 .ecologis__resultat .ecologis__cartes {
-	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 380px));
-	justify-content: center;
+	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+	justify-content: start;
 	gap: var(--wp--preset--spacing--xxlg);
 }
 
-/* Sur ordinateur, les cartes sortent de la colonne étroite du formulaire
-   (les textes, eux, restent alignés avec les questions) */
+.ecologis__resultat .ecologis__carte {
+	max-width: 380px;
+}
+
+/* Sur ordinateur, les cartes peuvent dépasser la colonne du formulaire, vers la droite */
 @media (min-width: 1024px) {
 	.ecologis__resultat .ecologis__cartes {
-		position: relative;
-		left: 50%;
-		width: min(1204px, 100vw - 96px);
-		transform: translateX(-50%);
+		width: min(1204px, 100vw - 224px);
 	}
 }
 
