@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Composant : page Coach (extension Eco IA)
+   Le style des cartes vient de card.css (classes ajoutées par
+   assets/js/coach-cartes.js). Ici : seulement ce qui est propre au Coach.
+   ========================================================================== */
+
+/* Les cartes du Coach n'ont pas de photo : on ajoute la marge du haut.
+   align-items : l'extension les aligne à gauche, le lien doit prendre la largeur. */
+.wp-block-group.ecologis__carte {
+	padding-top: var(--wp--preset--spacing--xlg);
+	align-items: stretch;
+}
+
+/* Cartes centrées, 380 px au maximum chacune */
+.ecologis__resultat .ecologis__cartes {
+	grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 380px));
+	justify-content: center;
+	gap: var(--wp--preset--spacing--xxlg);
+}
+
+/* Sur ordinateur, les cartes sortent de la colonne étroite du formulaire
+   (les textes, eux, restent alignés avec les questions) */
+@media (min-width: 1024px) {
+	.ecologis__resultat .ecologis__cartes {
+		position: relative;
+		left: 50%;
+		width: min(1204px, 100vw - 96px);
+		transform: translateX(-50%);
+	}
+}
+
+/* Bouton « Voir mes propositions » aux couleurs du site */
+.ecologis form button[type="submit"] {
+	border: none;
+	border-radius: 999px;
+	padding: var(--wp--preset--spacing--md) var(--wp--preset--spacing--xlg);
+	background-color: var(--wp--preset--color--cta-primary);
+	color: var(--wp--preset--color--text-cta);
+	font-weight: var(--wp--custom--font-weight--medium);
+}
+
+.ecologis form button[type="submit"]:hover {
+	background-color: var(--wp--preset--color--cta-tertiary);
+	color: var(--wp--preset--color--text-inverse);
+}
