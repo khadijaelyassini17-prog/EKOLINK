@@ -168,3 +168,24 @@ function eco_styles_de_blocs() {
 	);
 }
 add_action( 'init', 'eco_styles_de_blocs' );
+
+
+/* ===========================================================================
+ * 4. Page Coach — donner les classes de card.css aux résultats
+ * ===========================================================================
+ * Chargé uniquement sur la page qui contient le code court [eco_ia_coach]. */
+
+function eco_script_coach() {
+	$page = is_singular() ? get_post() : null;
+	if ( ! $page || ! has_shortcode( $page->post_content, 'eco_ia_coach' ) ) {
+		return;
+	}
+	wp_enqueue_script(
+		'eco-coach-cartes',
+		get_stylesheet_directory_uri() . '/assets/js/coach-cartes.js',
+		array(),
+		eco_version( 'assets/js/coach-cartes.js' ),
+		true
+	);
+}
+add_action( 'wp_enqueue_scripts', 'eco_script_coach' );
