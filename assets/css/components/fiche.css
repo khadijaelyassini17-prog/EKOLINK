@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Composant : fiche d'une mission (maquette « Exemple mission contenu »)
+   ========================================================================== */
+
+/* Pas de blanc au-dessus du bandeau (marges du modèle de page) */
+main:has(.fiche-bandeau),
+main:has(.fiche-bandeau) > .wp-block-group,
+main:has(.fiche-bandeau) .entry-content {
+	margin-block-start: 0 !important;
+	padding-block-start: 0 !important;
+}
+
+/* Bandeau vert foncé derrière le menu flottant */
+.wp-block-group.fiche-bandeau {
+	min-height: 190px;
+	margin-block: 0;
+}
+
+.wp-block-group.fiche-mission {
+	margin-block-start: 0;
+	padding-block: var(--wp--preset--spacing--xxlg) var(--wp--preset--spacing--huge);
+}
+
+/* Sous le formulaire : « Découvrir… » à gauche, « S'inscrire » à droite */
+.fiche-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--wp--preset--spacing--md);
+	margin-top: var(--wp--preset--spacing--xlg);
+}
+
+.fiche-actions a,
+.fiche-actions button {
+	border: 1px solid var(--wp--preset--color--cta-tertiary);
+	border-radius: 999px;
+	padding: 12px 20px;
+	font: inherit;
+	font-size: 0.9rem;
+	font-weight: var(--wp--custom--font-weight--medium);
+	text-decoration: none;
+}
+
+.fiche-actions a {
+	color: var(--wp--preset--color--cta-tertiary);
+}
+
+.fiche-actions button {
+	margin-left: auto;
+	border-color: var(--wp--preset--color--cta-primary);
+	background: var(--wp--preset--color--cta-primary);
+	color: var(--wp--preset--color--text-cta);
+	cursor: pointer;
+}
+
+/* Après le clic : « Inscrit(e) » */
+.fiche-actions button:disabled {
+	border-color: var(--wp--preset--color--cta-tertiary);
+	background: var(--wp--preset--color--cta-tertiary);
+	color: var(--wp--preset--color--text-inverse);
+	cursor: default;
+}
+
+/* Notification en bas de l'écran */
+.fiche-notif {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 100;
+	padding: 16px 24px;
+	border-radius: 12px;
+	background: var(--wp--preset--color--bg-section);
+	color: var(--wp--preset--color--text-inverse);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity 0.3s;
+}
+
+.fiche-notif.est-visible {
+	visibility: visible;
+	opacity: 1;
+}
+
+/* Bouton « Retour aux missions » : contour vert */
+.fiche-retour .wp-block-button__link {
+	background: transparent;
+	color: var(--wp--preset--color--cta-tertiary);
+	border: 1px solid var(--wp--preset--color--cta-tertiary);
+}
+
+/* Les deux cartes blanches */
+.wp-block-group.fiche-carte {
+	border-radius: 20px;
+	padding: var(--wp--preset--spacing--xxlg);
+	overflow: hidden;
+}
+
+/* Photo de la mission : sur toute la largeur, en haut de la carte */
+.wp-block-group.fiche-carte > .wp-block-image.fiche-photo {
+	margin: calc(var(--wp--preset--spacing--xxlg) * -1) calc(var(--wp--preset--spacing--xxlg) * -1) var(--wp--preset--spacing--xlg);
+}
+
+.fiche-carte .fiche-photo img {
+	display: block;
+	width: 100%;
+	height: 300px;
+	object-fit: cover;
+}
+
+.fiche-carte h1.titre-fiche {
+	font-size: var(--wp--preset--font-size--h-3, 1.875rem);
+}
+
+.fiche-carte h2 {
+	font-size: 1.25rem;
+	margin-block-start: var(--wp--preset--spacing--xlg);
+}
+
+.fiche-precaution {
+	border-left: 3px solid #8a4b12;
+	padding-left: var(--wp--preset--spacing--md);
+}
+
+/* Date, durée, lieu */
+.fiche-info {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: var(--wp--preset--spacing--md) 0;
+	border-bottom: 1px solid #ccc;
+}
+
+/* Places restantes */
+.fiche-places {
+	text-align: right;
+	font-size: 0.85rem;
+	padding: var(--wp--preset--spacing--lg) 0;
+	border-bottom: 1px solid #ccc;
+}
+
+.fiche-barre {
+	height: 8px;
+	margin-top: 8px;
+	border-radius: 999px;
+	background: #d9d4c7;
+}
+
+.fiche-barre span {
+	display: block;
+	width: var(--rempli, 25%);
+	height: 100%;
+	border-radius: 999px;
+	background: var(--wp--preset--color--cta-tertiary);
+}
+
+/* Formulaire (démonstration) */
+.fiche-formulaire label {
+	display: block;
+	margin-top: var(--wp--preset--spacing--lg);
+	font-weight: var(--wp--custom--font-weight--medium);
+}
+
+.fiche-formulaire input {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 8px;
+	padding: 14px;
+	border: 1px solid var(--wp--preset--color--text-default);
+	border-radius: 10px;
+	font: inherit;
+}
+
+.fiche-note {
+	font-size: 0.85rem;
+	color: var(--wp--preset--color--text-muted);
+}
+
