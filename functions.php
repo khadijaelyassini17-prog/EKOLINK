@@ -210,3 +210,33 @@ function eco_script_fiche() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'eco_script_fiche' );
+
+/* ===========================================================================
+ * 6. SEO — meta description des pages principales
+ * ===========================================================================
+ * WordPress n'en ajoute pas tout seul. La clé est le « slug » (la fin de
+ * l'adresse) de la page ; « accueil » désigne la page d'accueil. */
+
+function eco_meta_description() {
+	$descriptions = array(
+		'accueil'           => 'EKO LINK relie les étudiants aux associations et communes de Bruxelles : trouve une mission écologique, inscris-toi et suis tes heures de bénévolat.',
+		'page-missions'     => 'Plantation, nettoyage, compost, vélo : découvre les missions écologiques à Bruxelles, avec leur date, leur lieu, leur durée et les places disponibles.',
+		'coach'             => 'Réponds à 3 questions : l’assistant IA d’EKO LINK te propose 3 missions écologiques à Bruxelles qui correspondent à ton temps et à tes envies.',
+		'page-se-connecter' => 'Connecte-toi à EKO LINK pour t’inscrire aux missions écologiques à Bruxelles et retrouver tes inscriptions. Pas encore de compte ? Inscris-toi.',
+		'page-mon-espace'   => 'Ton espace EKO LINK : retrouve tes prochaines missions, suis tes heures de bénévolat et découvre ton niveau d’engagement pour l’environnement.',
+		'page-associations' => 'Associations et communes de Bruxelles : publiez vos missions écologiques sur EKO LINK, gagnez en visibilité et trouvez des bénévoles étudiants.',
+	);
+
+	if ( is_front_page() ) {
+		$cle = 'accueil';
+	} elseif ( is_page() ) {
+		$cle = get_post_field( 'post_name', get_queried_object_id() );
+	} else {
+		return;
+	}
+
+	if ( isset( $descriptions[ $cle ] ) ) {
+		echo '<meta name="description" content="' . esc_attr( $descriptions[ $cle ] ) . '">' . "\n";
+	}
+}
+add_action( 'wp_head', 'eco_meta_description', 1 );
