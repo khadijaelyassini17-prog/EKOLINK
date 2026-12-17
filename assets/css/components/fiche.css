@@ -178,3 +178,10 @@ main:has(.fiche-bandeau) .entry-content {
 	color: var(--wp--preset--color--text-muted);
 }
 
+
+/* Mode réduit : la notification d'inscription s'affiche sans fondu */
+@media (prefers-reduced-motion: reduce) {
+	.fiche-notif {
+		transition: none;
+	}
+}

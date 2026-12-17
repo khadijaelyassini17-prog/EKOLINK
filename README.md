@@ -1,34 +1,38 @@
-# EKO LINK 
+# EKO LINK
+
+Site en ligne : https://ekolink.emu.isfsc.be/
+
 ## Présentation du projet
 
-Notre projet consiste à créer une plateforme web destinée aux étudiants bruxellois qui centralise les missions de bénévolat écologique organisées à Bruxelles et aide les associations locales à recruter des bénévoles. Grâce à des filtres par lieu, date, type et durée, les étudiants trouvent une mission adaptée, s’y inscrivent et suivent leurs participations et leurs heures de bénévolat et de valoriser l’engagement des étudiants grâce à un système de points et de récompenses. 
+EKO LINK est une plateforme web destinée aux étudiants bruxellois. Elle rassemble des missions de bénévolat écologique organisées à Bruxelles et aide les associations locales à recruter des bénévoles.
 
 Les étudiants peuvent :
-- rechercher des missions écologiques ;
-- s'inscrire aux activités ;
-- suivre leurs heures de bénévolat ;
-- gagner des badges et des points.
+- découvrir 12 missions écologiques et consulter la fiche de chacune (date, lieu, durée, places) ;
+- demander des propositions au Coach IA ;
+- s'inscrire à une mission (inscription simulée) ;
+- consulter leur espace : missions, heures de bénévolat et niveau (données de démonstration).
 
 Les associations peuvent :
+- proposer une mission grâce au formulaire de la page Associations.
 
-- publier des missions ;
-- gérer les inscriptions ;
-- valider les participations.
+## Coach IA
 
-La plateforme permet :
+Le Coach est un assistant qui utilise une IA. L'étudiant répond à 3 questions et reçoit 1 à 3 propositions de missions parmi les 12 d'EKO LINK. L'IA peut se tromper : il faut relire les informations avant de s'engager.
 
-- la publication de missions écologiques ;
-- l'inscription des étudiants aux missions ;
-- le suivi des heures de bénévolat ;
-- l'attribution de points, badges et niveaux ;
-- la valorisation de l'engagement citoyen des participants.
+## Évolutions possibles
+
+- filtres par lieu, date, type et durée ;
+- inscription réelle aux missions et gestion des inscriptions par les associations ;
+- validation des participations par les associations ;
+- suivi réel des heures de bénévolat ;
+- points et badges.
 
 ## Équipe
 
 - EL YASSINI Khadija (Chef de projet / Développement)
 - RAKOTOVAO Safidy (UX/UI Design / Communication)
 
-## Outils utilisées
+## Outils utilisés
 - Front-end et back-end
 - HTML5
 - CSS3
@@ -46,11 +50,17 @@ La plateforme permet :
 - Adobe illustrator
 
 ## Conventions
-les branches :
+Les branches :
 - main
-- feature/nom-page
+- feature/design-system
+- feature/homepage
+- feature/missions
+- feature/s
+- features/structure-accueil
 
-Commit : effectuer des commits réguliers et nom en anglais en lien avec les modifications
+Format pour une nouvelle branche : feature/nom-page
+
+Commit : effectuer des commits réguliers, avec un message en français en lien avec les modifications
 
 ## Répartition tâches
 

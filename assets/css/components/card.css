@@ -241,3 +241,14 @@
 	grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
 	gap: var(--wp--preset--spacing--xxxlg);
 }
+
+/* Mode réduit : la carte ne bouge plus au survol, seule l'ombre change */
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured) {
+		transition: none;
+	}
+
+	.wp-block-group:is(.eco-card, .is-style-eco-card, .is-style-eco-card-featured):is(:hover, :focus-within) {
+		transform: none;
+	}
+}
